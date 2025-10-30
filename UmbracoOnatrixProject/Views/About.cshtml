@@ -1,0 +1,175 @@
+﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<AboutPage>
+@using Umbraco.Cms.Core.Models.Blocks
+@{
+    Layout = "master.cshtml";
+    
+    var pageTitle = Model.Value<string>("pageTitle") ?? "About Us";
+    
+    // Experience Section
+    var experienceImage = Model.Value<IPublishedContent>("experienceImage");
+    var experienceImageCaption = Model.Value<string>("experienceImageCaption");
+    var experienceQuote = Model.Value<string>("experienceQuote");
+    var experienceContent = Model.Value<string>("experienceContent");
+    
+    // Reviews Section
+    var reviewsHeading = Model.Value<string>("reviewsHeading") ?? "GREAT REVIEWS FOR OUR SERVICES";
+    var reviewsTitle = Model.Value<string>("reviewsTitle") ?? "Trusted by some Biggest Names";
+    var reviewsMainText = Model.Value<string>("reviewsMainText");
+    var reviewRatingImage = Model.Value<IPublishedContent>("reviewRatingImage");
+    var reviewerName = Model.Value<string>("reviewerName");
+    var reviewerCompany = Model.Value<string>("reviewerCompany");
+    var reviewerImage = Model.Value<IPublishedContent>("reviewerImage");
+    
+    // Expert Section
+    var expertHeading = Model.Value<string>("expertHeading") ?? "Our expert";
+    var expertTitle = Model.Value<string>("expertTitle") ?? "A team of professionals with years of experience";
+    var expertTeamMembers = Model.Value<BlockListModel>("expertTeamMembers");
+    
+    // Split experience content into paragraphs
+    var experienceParagraphs = experienceContent?.Split(new[] { "\n\n", "\r\n\r\n" }, StringSplitOptions.RemoveEmptyEntries);
+}
+
+<section id="page-nav-header">
+    <div class="page-nav-header-content">
+        <h2 class="sub-page-header-h1">@pageTitle</h2>
+        <a href="@Model.Root().Url()">Home<a class="noStyle"> > </a><a href="#" class="active">About</a></a>
+    </div>
+</section>
+
+<section id="content">
+    <div class="content-wrapper">
+        <section id="about">
+            
+            @* Experience Section *@
+            <section id="experience-background">
+                <section id="our-experience">
+                    <div class="experience-wrapper">
+                        <div class="img-wrapper">
+                            @if (experienceImage != null)
+                            {
+                                <img class="experience-image" src="@experienceImage.Url()" alt="@experienceImageCaption" />
+                            }
+                            @if (!string.IsNullOrEmpty(experienceImageCaption))
+                            {
+                                <p class="experience-image-qoute">@experienceImageCaption</p>
+                            }
+                        </div>
+                        <div class="p-wrapper">
+                            @if (!string.IsNullOrEmpty(experienceQuote))
+                            {
+                                <p class="experience-p-qoute">"@experienceQuote"</p>
+                            }
+                            @if (experienceParagraphs != null)
+                            {
+                                foreach (var paragraph in experienceParagraphs)
+                                {
+                                    <p class="experience-p-text">@paragraph</p>
+                                }
+                            }
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            @* Reviews Section *@
+            <section id="reviews-background">
+                <section id="our-reviews">
+                    <div class="review-wrapper">
+                        <div class="text-wrapper">
+                            <h6 class="review-h6">@reviewsHeading</h6>
+                            <h2 class="review-h2">@reviewsTitle</h2>
+                            @if (!string.IsNullOrEmpty(reviewsMainText))
+                            {
+                                <p class="review-p-main">@reviewsMainText</p>
+                            }
+                            @if (reviewRatingImage != null)
+                            {
+                                <img class="review-image" src="@reviewRatingImage.Url()" alt="star rating" />
+                            }
+                            @if (!string.IsNullOrEmpty(reviewerName))
+                            {
+                                <p class="review-p-name">@reviewerName</p>
+                            }
+                            @if (!string.IsNullOrEmpty(reviewerCompany))
+                            {
+                                <p class="review-p-company">@reviewerCompany</p>
+                            }
+                        </div>
+                        <div class="img-wrapper">
+                            @if (reviewerImage != null)
+                            {
+                                <img class="review-expert-image" src="@reviewerImage.Url()" alt="@reviewerName" />
+                            }
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            @* Expert Section *@
+            <section id="expert-background">
+                <section id="our-expert">
+                    <div class="expert-wrapper">
+                        <div class="expert-text-wrapper">
+                            <h6 class="expert-h6">@expertHeading</h6>
+                            <h2 class="expert-h2">@expertTitle</h2>
+                        </div>
+
+                        <div class="img-wrapper">
+                            @if (expertTeamMembers != null && expertTeamMembers.Any())
+                            {
+                                var largeMembers = expertTeamMembers.Where(x => x.Content.Value<string>("memberSize") == "Large").Take(3);
+                                var smallMembers = expertTeamMembers.Where(x => x.Content.Value<string>("memberSize") == "Small");
+                                
+                                @* Large Members *@
+                                <div class="big-image-wrapper">
+                                    @foreach (var block in largeMembers)
+                                    {
+                                        var member = block.Content;
+                                        var memberName = member.Value<string>("memberName");
+                                        var memberTitle = member.Value<string>("memberTitle");
+                                        var memberImage = member.Value<IPublishedContent>("memberImage");
+                                        
+                                        <div class="img-card-wrapper-big">
+                                            @if (memberImage != null)
+                                            {
+                                                <img class="expert-image" src="@memberImage.Url()" alt="@memberName" />
+                                            }
+                                            <h4 class="name">@memberName</h4>
+                                            <p class="title">@memberTitle</p>
+                                        </div>
+                                    }
+                                </div>
+
+                                @* Small Members *@
+                                <div class="small-image-wrapper">
+                                    @foreach (var block in smallMembers)
+                                    {
+                                        var member = block.Content;
+                                        var memberName = member.Value<string>("memberName");
+                                        var memberTitle = member.Value<string>("memberTitle");
+                                        var memberImage = member.Value<IPublishedContent>("memberImage");
+                                        
+                                        <div class="image-card-wrapper-small">
+                                            @if (memberImage != null)
+                                            {
+                                                <img class="expert-image" src="@memberImage.Url()" alt="@memberName" />
+                                            }
+                                            <h4 class="name">@memberName</h4>
+                                            <p class="title">@memberTitle</p>
+                                        </div>
+                                    }
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            @* Next Projects Section *@
+            @await Html.PartialAsync("_NextProjectsSection")
+
+        </section>
+    </div>
+</section>
+
+<!-- Claude AI convert my HTML to Umbraco -->

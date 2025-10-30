@@ -1,0 +1,102 @@
+﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ServicesPage>
+@using Umbraco.Cms.Core.Models.Blocks
+@{
+    Layout = "master.cshtml";
+    
+    var pageTitle = Model.Value<string>("pageTitle") ?? "Our Services";
+    var servicesHeading = Model.Value<string>("servicesHeading") ?? "OUR SERVICES";
+    var servicesTitle = Model.Value<string>("servicesTitle") ?? "We Provide The Solutions To Grow Your Business Faster";
+    var servicesItems = Model.Value<BlockListModel>("servicesItems");
+}
+
+<section id="page-nav-header">
+    <div class="page-nav-header-content">
+        <h2 class="sub-page-header-h1">@pageTitle</h2>
+        <a href="@Model.Root().Url()">Home<a class="noStyle"> > </a><a href="#" class="active">Services</a></a>
+    </div>
+</section>
+
+<section id="content">
+    <div class="content-wrapper">
+        <section id="services">
+            <section id="background-our-services">
+                <section id="our-services">
+                    <div class="headings-section">
+                        <h6 class="h6-heading">@servicesHeading</h6>
+                        <h2 class="h2-heading">@servicesTitle</h2>
+                    </div>
+                    
+                    @if (servicesItems != null && servicesItems.Any())
+                    {
+                        var allItems = servicesItems.ToList();
+                        var firstRow = allItems.Take(3);
+                        var secondRow = allItems.Skip(3).Take(3);
+                        
+                        @* First Row *@
+                        <div class="cards-section">
+                            @foreach (var block in firstRow)
+                            {
+                                var service = block.Content;
+                                var serviceName = service.Value<string>("serviceName");
+                                var serviceIcon = service.Value<IPublishedContent>("serviceIcon");
+                                var serviceDescription = service.Value<string>("serviceDescription");
+                                var serviceLink = service.Value<IPublishedContent>("serviceLink");
+                                
+                                <div class="card-wrapper">
+                                    <h5 class="card-header">@serviceName</h5>
+                                    @if (serviceIcon != null)
+                                    {
+                                        <img src="@serviceIcon.Url()" alt="@serviceName" class="card-image" />
+                                    }
+                                    <div class="card-paragraph-wrapper">
+                                        <p class="card-paragraph">@serviceDescription</p>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                        
+                        @* Second Row *@
+                        @if (secondRow.Any())
+                        {
+                            <div class="cards-section">
+                                @foreach (var block in secondRow)
+                                {
+                                    var service = block.Content;
+                                    var serviceName = service.Value<string>("serviceName");
+                                    var serviceIcon = service.Value<IPublishedContent>("serviceIcon");
+                                    var serviceDescription = service.Value<string>("serviceDescription");
+                                    
+                                    <div class="card-wrapper">
+                                        <h5 class="card-header">@serviceName</h5>
+                                        @if (serviceIcon != null)
+                                        {
+                                            <img src="@serviceIcon.Url()" alt="@serviceName" class="card-image" />
+                                        }
+                                        <div class="card-paragraph-wrapper">
+                                            <p class="card-paragraph">@serviceDescription</p>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        }
+                    }
+                    
+                    @* Pagination *@
+                    <div class="card-pagination-section">
+                        <div class="card-pagination-wrapper">
+                            <a href="#" class="pagination-link prev">Prev</a>
+                            <a href="#" class="pagination-link active-pagination">1</a>
+                            <a href="#" class="pagination-link">2</a>
+                            <a href="#" class="pagination-link next">Next</a>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            @* Next Projects Section *@
+            @await Html.PartialAsync("_NextProjectsSection")
+        </section>
+    </div>
+</section>
+
+<!-- Claude AI convert my HTML to Umbraco -->

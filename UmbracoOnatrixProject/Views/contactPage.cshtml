@@ -1,0 +1,68 @@
+﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ContactPage>
+@using Umbraco.Cms.Core.Models.Blocks
+@{
+    Layout = "master.cshtml";
+    
+    var pageTitle = Model.Value<string>("pageTitle") ?? "Contact Us";
+    var callbackHeading = Model.Value<string>("callbackHeading") ?? "REQUEST A CALLBACK";
+    var callbackTitle = Model.Value<string>("callbackTitle") ?? "Let us know about your next project";
+    var callbackDescription = Model.Value<string>("callbackDescription");
+}
+
+<section id="page-nav-header">
+    <div class="page-nav-header-content">
+        <h2 class="sub-page-header-h1">@pageTitle</h2>
+        <a href="@Model.Root().Url()">Home<a class="noStyle"> > </a><a href="#" class="active">Contact</a></a>
+    </div>
+</section>
+
+<section id="content">
+    <div class="content-wrapper">
+        <section id="contact">
+            
+            @* Next Projects Section (Top) *@
+            @await Html.PartialAsync("_NextProjectsSection")
+
+            @* Contact Form Section *@
+            <section id="contact-us-background">
+                <section id="contact-us-section">
+                    <section id="contact-us-section-wrapper">
+                        <div class="contact-us-text-wrapper">
+                            <h6 class="callback-h6">@callbackHeading</h6>
+                            <h2 class="callback-h2">@callbackTitle</h2>
+                            @if (!string.IsNullOrEmpty(callbackDescription))
+                            {
+                                <p class="callback-p">@callbackDescription</p>
+                            }
+                        </div>
+                        <div class="contact-us-form-wrapper">
+                            <div class="question-us-card-inputs">
+                                <input class="input" type="text" placeholder="Name" />
+                                <input class="input" type="tel" placeholder="Phone" />
+                            </div>
+                            <div class="question-us-card-inputs">
+                                <input class="input" type="email" placeholder="Email Address" />
+                                <select class="about-us-card-select">
+                                    <option class="card-option" value="" disabled selected>Financial consulting</option>
+                                    <option class="card-option" value="investment">Investment Consulting</option>
+                                    <option class="card-option" value="tax">Tax Planning</option>
+                                    <option class="card-option" value="retirement">Retirement Planning</option>
+                                    <option class="card-option" value="insurance">Insurance Advice</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="question-us-card-btn-wrapper">
+                            <button class="question-us-card-btn"><a href="#" class="question-us-card-btn-submit">Submit</a></button>
+                        </div>
+                    </section>
+                </section>
+            </section>
+
+            @* Partners Section *@
+            @await Html.PartialAsync("_PartnersSection")
+
+        </section>
+    </div>
+</section>
+
+<!-- Claude AI convert my HTML to Umbraco -->

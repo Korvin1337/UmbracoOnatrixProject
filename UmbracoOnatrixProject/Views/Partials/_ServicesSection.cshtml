@@ -1,0 +1,156 @@
+﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
+@using Umbraco.Cms.Core.Models.Blocks
+@{
+    var servicesHeading = Model.Value<string>("servicesHeading") ?? "OUR SERVICES";
+    var servicesTitle = Model.Value<string>("servicesTitle") ?? "We Provide The Solutions To Grow Your Business Faster";
+    var servicesItems = Model.Value<BlockListModel>("servicesItems");
+}
+
+<section id="background-our-services">
+    <section id="our-services">
+        <div class="headings-section">
+            <h6 class="h6-heading">@servicesHeading</h6>
+            <h2 class="h2-heading">@servicesTitle</h2>
+        </div>
+
+        @if (servicesItems != null && servicesItems.Any())
+        {
+            var allItems = servicesItems.ToList();
+            var firstRow = allItems.Take(3);
+            var secondRow = allItems.Skip(3).Take(3);
+
+            @* First Row *@
+            <div class="cards-section">
+                @foreach (var block in firstRow)
+                {
+                    var service = block.Content;
+                    var serviceName = service.Value<string>("serviceName");
+                    var serviceIcon = service.Value<IPublishedContent>("serviceIcon");
+                    var serviceDescription = service.Value<string>("serviceDescription");
+                    var detailPage = service.Value<IPublishedContent>("detailPage");
+
+                    <div class="card-wrapper">
+                        @if (detailPage != null)
+                        {
+                            <a href="@detailPage.Url()" style="text-decoration: none; color: inherit;">
+                                <h5 class="card-header">@serviceName</h5>
+                                @if (serviceIcon != null)
+                                {
+                                    <img src="@serviceIcon.Url()" alt="@serviceName" class="card-image" />
+                                }
+                                <div class="card-paragraph-wrapper">
+                                    <p class="card-paragraph">@serviceDescription</p>
+                                </div>
+                            </a>
+                        }
+                        else
+                        {
+                            <h5 class="card-header">@serviceName</h5>
+                            @if (serviceIcon != null)
+                            {
+                                <img src="@serviceIcon.Url()" alt="@serviceName" class="card-image" />
+                            }
+                            <div class="card-paragraph-wrapper">
+                                <p class="card-paragraph">@serviceDescription</p>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+
+            @* Second Row *@
+            @if (secondRow.Any())
+            {
+                <div class="cards-section">
+                    @foreach (var block in secondRow)
+                    {
+                        var service = block.Content;
+                        var serviceName = service.Value<string>("serviceName");
+                        var serviceIcon = service.Value<IPublishedContent>("serviceIcon");
+                        var serviceDescription = service.Value<string>("serviceDescription");
+                        var detailPage = service.Value<IPublishedContent>("detailPage");
+
+                        <div class="card-wrapper">
+                            @if (detailPage != null)
+                            {
+                                <a href="@detailPage.Url()" style="text-decoration: none; color: inherit;">
+                                    <h5 class="card-header">@serviceName</h5>
+                                    @if (serviceIcon != null)
+                                    {
+                                        <img src="@serviceIcon.Url()" alt="@serviceName" class="card-image" />
+                                    }
+                                    <div class="card-paragraph-wrapper">
+                                        <p class="card-paragraph">@serviceDescription</p>
+                                    </div>
+                                </a>
+                            }
+                            else
+                            {
+                                <h5 class="card-header">@serviceName</h5>
+                                @if (serviceIcon != null)
+                                {
+                                    <img src="@serviceIcon.Url()" alt="@serviceName" class="card-image" />
+                                }
+                                <div class="card-paragraph-wrapper">
+                                    <p class="card-paragraph">@serviceDescription</p>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+            }
+        }
+        else
+        {
+            @* Fallback hardcoded services *@
+            <div class="cards-section">
+                <div class="card-wrapper">
+                    <h5 class="card-header">Risk Management</h5>
+                    <img src="/images/services/risk_management.svg" alt="" class="card-image" />
+                    <div class="card-paragraph-wrapper">
+                        <p class="card-paragraph">Dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non </p>
+                    </div>
+                </div>
+                <div class="card-wrapper">
+                    <h5 class="card-header">Bonds & Commodities</h5>
+                    <img src="/images/services/bonds_and_commodities.svg" alt="" class="card-image" />
+                    <div class="card-paragraph-wrapper">
+                        <p class="card-paragraph">Dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non </p>
+                    </div>
+                </div>
+                <div class="card-wrapper">
+                    <h5 class="card-header">Assurance & Audits</h5>
+                    <img src="/images/services/assurance_audits.svg" alt="" class="card-image" />
+                    <div class="card-paragraph-wrapper">
+                        <p class="card-paragraph">Dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non </p>
+                    </div>
+                </div>
+            </div>
+            <div class="cards-section">
+                <div class="card-wrapper">
+                    <h5 class="card-header">Tax and Trusts</h5>
+                    <img src="/images/services/tax_and_trusts.svg" alt="" class="card-image" />
+                    <div class="card-paragraph-wrapper">
+                        <p class="card-paragraph">Dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non </p>
+                    </div>
+                </div>
+                <div class="card-wrapper">
+                    <h5 class="card-header">Financial Advisor</h5>
+                    <img src="/images/services/financial_advisor.svg" alt="" class="card-image" />
+                    <div class="card-paragraph-wrapper">
+                        <p class="card-paragraph">Dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non </p>
+                    </div>
+                </div>
+                <div class="card-wrapper">
+                    <h5 class="card-header">Statistic Advisors</h5>
+                    <img src="/images/services/statistic_advisors.svg" alt="" class="card-image" />
+                    <div class="card-paragraph-wrapper">
+                        <p class="card-paragraph">Dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non </p>
+                    </div>
+                </div>
+            </div>
+        }
+    </section>
+</section>
+
+<!-- Claude AI convert my HTML to Umbraco -->

@@ -1,0 +1,186 @@
+﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ServicesDetailsPage>
+@using Umbraco.Cms.Core.Models.Blocks
+@{
+    Layout = "master.cshtml";
+    
+    var pageTitle = Model.Value<string>("pageTitle") ?? Model.Name;
+    var breadcrumbParent = Model.Value<IPublishedContent>("breadcrumbParent");
+    
+    // Sidebar
+    var aboutUsTitle = Model.Value<string>("aboutUsTitle") ?? "About us";
+    var aboutUsImage = Model.Value<IPublishedContent>("aboutUsImage");
+    var aboutUsText = Model.Value<string>("aboutUsText");
+    var helpCardTitle = Model.Value<string>("helpCardTitle") ?? "How can we help you?";
+    var helpCardDescription = Model.Value<string>("helpCardDescription") ?? "online support 24/7, we are here to help you";
+    
+    // Main Content
+    var heroImage = Model.Value<IPublishedContent>("heroImage");
+    var contentSections = Model.Value<BlockListModel>("contentSections");
+    
+    // Question Form
+    var questionFormTitle = Model.Value<string>("questionFormTitle") ?? "Have a question ?";
+}
+
+<section id="page-nav-header">
+    <div class="page-nav-header-content">
+        <h2 class="sub-page-header-h1">@pageTitle</h2>
+        <a href="@Model.Root().Url()">Home<a class="noStyle"> > </a>
+            @if (breadcrumbParent != null)
+            {
+                <a href="@breadcrumbParent.Url()">@breadcrumbParent.Name<a class="noStyle"> > </a></a>
+            }
+            <a href="#" class="active">@pageTitle</a>
+        </a>
+    </div>
+</section>
+
+<section id="content">
+    <div class="content-wrapper">
+        <section id="services-details">
+
+            <section id="background-our-services-details">
+                <section id="our-services">
+                    <div class="our-services-wrapper">
+                        
+                        @* Left Sidebar *@
+                        <div class="about-us-wrapper">
+                            
+                            @* About Us Card *@
+                            <div class="about-us-image-card-wrapper">
+                                <h2 class="about-us-services-h2">@aboutUsTitle</h2>
+                                @if (aboutUsImage != null)
+                                {
+                                    <img class="about-us-services-img" src="@aboutUsImage.Url()" alt="@aboutUsTitle" />
+                                }
+                                @if (!string.IsNullOrEmpty(aboutUsText))
+                                {
+                                    <p class="about-us-services-p">@aboutUsText</p>
+                                }
+                            </div>
+                            
+                            @* Help Card *@
+                            <div class="help-card-wrapper">
+                                <h2 class="help-h2">@helpCardTitle</h2>
+                                <p class="help-p">@helpCardDescription</p>
+                                <div class="input-wrapper">
+                                    <input type="text" class="help-input" placeholder="Email address" />
+                                    <i class="fa-regular fa-envelope"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        @* Main Content Area *@
+                        <div class="risk-management-wrapper">
+                            
+                            @* Hero Image *@
+                            @if (heroImage != null)
+                            {
+                                <img src="@heroImage.Url()" alt="@pageTitle" />
+                            }
+                            
+                            @* Dynamic Content Sections *@
+                            @if (contentSections != null && contentSections.Any())
+                            {
+                                foreach (var block in contentSections)
+                                {
+                                    var content = block.Content;
+                                    var contentType = content.ContentType.Alias;
+                                    
+                                    @* Text Section *@
+                                    if (contentType == "textSection")
+                                    {
+                                        var heading = content.Value<string>("heading");
+                                        var text = content.Value<string>("content");
+                                        
+                                        <div class="section-wrapper">
+                                            @if (!string.IsNullOrEmpty(heading))
+                                            {
+                                                <h3 class="risk-management-h3">@heading</h3>
+                                            }
+                                            @if (!string.IsNullOrEmpty(text))
+                                            {
+                                                @* Split by double line breaks for multiple paragraphs *@
+                                                var paragraphs = text.Split(new[] { "\n\n", "\r\n\r\n" }, StringSplitOptions.RemoveEmptyEntries);
+                                                foreach (var para in paragraphs)
+                                                {
+                                                    <p class="risk-management-p">@para</p>
+                                                }
+                                            }
+                                        </div>
+                                    }
+                                    
+                                    @* List Section *@
+                                    else if (contentType == "listSection")
+                                    {
+                                        var heading = content.Value<string>("heading");
+                                        var listItems = content.Value<string>("listItems");
+                                        
+                                        <div class="section-wrapper">
+                                            @if (!string.IsNullOrEmpty(heading))
+                                            {
+                                                <h3 class="risk-management-h3">@heading</h3>
+                                            }
+                                            @if (!string.IsNullOrEmpty(listItems))
+                                            {
+                                                var items = listItems.Split(new[] { "\n", "\r\n" }, StringSplitOptions.RemoveEmptyEntries);
+                                                <ul class="risk-management-ul">
+                                                    @foreach (var item in items)
+                                                    {
+                                                        <li class="risk-management-li">@item</li>
+                                                    }
+                                                </ul>
+                                            }
+                                        </div>
+                                    }
+                                    
+                                    @* Image Section *@
+                                    else if (contentType == "imageSection")
+                                    {
+                                        var image = content.Value<IPublishedContent>("image");
+                                        var caption = content.Value<string>("caption");
+                                        var cssClass = content.Value<string>("cssClass");
+                                        
+                                        if (image != null)
+                                        {
+                                            <img class="@(!string.IsNullOrEmpty(cssClass) ? cssClass : "")" 
+                                                 src="@image.Url()" 
+                                                 alt="@caption" />
+                                        }
+                                    }
+                                }
+                            }
+
+                        </div>
+                    </div>
+                </section>
+                
+                @* Question Section *@
+                <section id="question-section">
+                    <div class="question-card">
+                        <div class="question-us-card-h3-wrapper">
+                            <h3 class="question-us-card-h3">@questionFormTitle</h3>
+                        </div>
+                        <div class="question-us-card-inputs">
+                            <input class="input" type="text" placeholder="Name" />
+                            <input class="input" type="email" placeholder="Email" />
+                        </div>
+                        <div class="question-us-card-text-area">
+                            <textarea class="text-area" placeholder="Question"></textarea>
+                        </div>
+                        <div class="question-us-card-btn-wrapper">
+                            <button class="question-us-card-btn">
+                                <a href="#" class="question-us-card-btn-submit">Submit</a>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            @* Next Projects Section *@
+            @await Html.PartialAsync("_NextProjectsSection")
+
+        </section>
+    </div>
+</section>
+
+<!-- Claude AI convert my HTML to Umbraco -->

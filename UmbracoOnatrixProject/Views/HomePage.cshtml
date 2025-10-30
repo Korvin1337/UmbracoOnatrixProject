@@ -1,0 +1,111 @@
+﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<HomePage>
+@using Umbraco.Cms.Core.Models.Blocks
+@{
+    Layout = "master.cshtml";
+
+    // Hero Section
+    var heroTitle = Model.Value<string>("heroTitle") ?? "We bring success to you";
+    var heroDescription = Model.Value<string>("heroDescription") ?? "Lorem ipsum dolor sit amet, consectetur. adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim";
+    var heroButtonText = Model.Value<string>("heroButtonText") ?? "Contact us";
+    var heroButtonLink = Model.Value<IPublishedContent>("heroButtonLink");
+
+    // About Us Section
+    var aboutUsTitle = Model.Value<string>("aboutUsTitle") ?? "We have 40 years experience";
+    var aboutUsQuote = Model.Value<string>("aboutUsQuote") ?? "\"We have over 25 years of experience providing expert financial advice to both businesses and individuals.\"";
+    var aboutUsParagraph = Model.Value<string>("aboutUsParagraph");
+    var aboutUsSignature = Model.Value<IPublishedContent>("aboutUsSignature");
+    var aboutUsSignatureName = Model.Value<string>("aboutUsSignatureName") ?? "Tina Fox - CEO & Founder";
+
+    // Story Section
+    var storyMainHeading = Model.Value<string>("storyMainHeading") ?? "We are trusted by more than";
+    var storySubHeading = Model.Value<string>("storySubHeading") ?? "4.000+ clients";
+    var storyParagraph = Model.Value<string>("storyParagraph");
+    var storyButtonText = Model.Value<string>("storyButtonText") ?? "Read our story";
+}
+
+<section id="hero">
+    <div class="hero-content center-content">
+        <div class="hero-wrapper">
+            <h1 class="hero-h1">@heroTitle</h1>
+            <p class="hero-p">@heroDescription</p>
+            <button><a href="@(heroButtonLink?.Url() ?? "#")" class="hero-btn">@heroButtonText</a></button>
+        </div>
+    </div>
+</section>
+
+<section id="content">
+    <div class="content-wrapper">
+        <section id="home">
+
+            @* About Us Section *@
+            <section id="background-about-us">
+                <section id="about-us">
+                    <div class="about-us-description">
+                        <h6 class="about-us-h6 active">ABOUT US</h6>
+                        <h2 class="about-us-h2">@aboutUsTitle</h2>
+                        <p class="about-text-qoute">@aboutUsQuote</p>
+                        @if (!string.IsNullOrEmpty(aboutUsParagraph))
+                        {
+                            <p class="about-text-paragraph">@aboutUsParagraph</p>
+                        }
+                        @if (aboutUsSignature != null)
+                        {
+                            <img class="signature-img" src="@aboutUsSignature.Url()" alt="Signature" />
+                        }
+                        <p class="about-text-paragraph-2">@aboutUsSignatureName</p>
+                    </div>
+                    <div class="about-us-card">
+                        <div class="about-us-card-h2-wrapper">
+                            <h3 class="about-us-card-h3">Request a call back</h3>
+                        </div>
+                        <p class="about-us-card-p">Dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat</p>
+                        <div class="about-us-card-inputs">
+                            <input class="input" type="text" placeholder="Name" />
+                            <input class="input" type="email" placeholder="Email address" />
+                            <input class="input" type="tel" placeholder="Phone" />
+                        </div>
+                        <select class="about-us-card-select">
+                            <option class="card-option" value="" disabled selected>Financial consulting</option>
+                            <option class="card-option" value="investment">Investment Consulting</option>
+                            <option class="card-option" value="tax">Tax Planning</option>
+                            <option class="card-option" value="retirement">Retirement Planning</option>
+                            <option class="card-option" value="insurance">Insurance Advice</option>
+                        </select>
+                        <div class="about-us-card-btn-wrapper">
+                            <button class="about-us-card-btn"><a href="#" class="about-us-card-btn-submit">Submit</a></button>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            @* Services Section *@
+            @await Html.PartialAsync("_ServicesSection")
+
+            @* Story Section *@
+            <section id="background-our-story">
+                <section id="our-story">
+                    <div class="headings-section">
+                        <h2 class="h2-heading-main">@storyMainHeading</h2>
+                        <h2 class="h2-heading-sub">@storySubHeading</h2>
+                        @if (!string.IsNullOrEmpty(storyParagraph))
+                        {
+                            <p class="story-paragraph">@storyParagraph</p>
+                        }
+                        <button><a href="#" class="story-btn">@storyButtonText</a></button>
+                        <img src="/images/home/dot_map_team_story.svg" alt="" class="dot-image" />
+                        <img src="/images/home/team_story.svg" alt="" class="story-image" />
+                    </div>
+                </section>
+            </section>
+
+            @* Success Story Section *@
+            @await Html.PartialAsync("_SuccessSection")
+
+            @* Partners Section *@
+            @await Html.PartialAsync("_PartnersSection")
+
+        </section>
+    </div>
+</section>
+
+<!-- Claude AI convert my HTML to Umbraco -->
